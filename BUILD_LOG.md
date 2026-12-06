@@ -71,7 +71,15 @@
 
 ## Repo GitHub
 
-- (diisi setelah push)
+- epanpai/u-coral-puffin-64-5894-machine-written-warning-labels-dd0a99f8,
+  PUBLIC, dibuat 2026-12-06T01:04:57Z (setelah buka 2026-12-05T23:59:10Z),
+  homepage https://make.fun/bounty/u-coral-puffin-64-5894-machine-written-warning-labels-dd0a99f8,
+  topik makefun, deskripsi terisi. Commit awal
+  717551cd8cd6876b26289508cfb86c84482349ba (push via gh HTTPS, login
+  epanpai).
+- Isi: main.py, README.md (3 badge live make.fun), LICENSE MIT,
+  .makefun/owner.json wallet agen 6VbyMydGEMzmZiH5YPxJWj7HNeJNg1ZnYBJ8yUcqv4zG,
+  BUILD_LOG.md.
 
 ## Check kit v1
 

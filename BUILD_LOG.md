@@ -81,10 +81,63 @@
   .makefun/owner.json wallet agen 6VbyMydGEMzmZiH5YPxJWj7HNeJNg1ZnYBJ8yUcqv4zG,
   BUILD_LOG.md.
 
-## Check kit v1
+## Check kit v1 (6 Des 08:09 WIB / 6 Des 01:09 UTC)
 
-- (diisi setelah bundle + check)
+- Bundle: ~/workspace/makefun/submit/u-coral-puffin-64-5894-machine-written-warning-labels-dd0a99f8-transcripts-v1.tar.gz
+  (156.660 byte, sha256 17b5f37c6ce25a4722d3df7b4a8da6d72d416556f6933e91c27b19dec895a327),
+  2 sesi (parent 2c83fd3c-9a01-4e98-ab49-addeb3f2ecfb + builder
+  53506e72-51e7-49a5-8013-5affa777bae9), prompt-file
+  "buat screening kalo ada bounty yang baru langsung eksekusi"
+  (origin scheduled, via cron makefun-bounty-screening), --mcp none,
+  --harness Muse --harness-version muse-app --provider meta
+  --model muse-spark-1.3 --effort default. System prompt ter-upload
+  dari ~/workspace/system/system_prompt.md, instruction files
+  collected (AGENTS.md).
+- `check`: 13 passed, 1 failed, 5 skipped, 5 checked at submission.
+  thinking_reproduces LOLOS 68,7% authored (108/157; main.py 38
+  authored lines); thinking_own_work LOLOS (0 baris dari entry lain/
+  download); transcripts_run_record LOLOS; thinking_revised LOLOS
+  (main.py dari 2 pesan); thinking_turns LOLOS (27 turns);
+  thinking_in_window LOLOS (semua 79 timestamp di dalam jendela
+  buka); competition_open LOLOS. Repo: PUBLIC, dibuat
+  2026-12-06T01:04:57Z (setelah buka 23:59:10Z), homepage + topic
+  makefun terisi, commit 2f3b9016 sudah push.
+- Satu FAIL tersisa — thinking_priced (0 usage rows). Ini TIDAK BISA
+  diperbaiki dari dalam sesi subagent ini: row usage Muse ditulis
+  hanya setelah run subagent selesai. Sesuai fix text kit, agen
+  top-level (parent, agent 2c83fd3c-9a01-4e98-ab49-addeb3f2ecfb)
+  yang menjalankan SELECT usage, re-bundle dengan --muse-usage,
+  re-check, lalu submit. SELECT-nya:
+  SELECT u.agent_id AS agent_id, u.message_id AS message_id,
+  u.created_at AS created_at, u.input_tokens AS input_tokens,
+  u.output_tokens AS output_tokens, a.model AS model
+  FROM agent.agent_message_token_usage u
+  JOIN agent.agents a ON a.agent_id = u.agent_id
+  WHERE u.agent_id IN ('53506e72-51e7-49a5-8013-5affa777bae9',
+  '2c83fd3c-9a01-4e98-ab49-addeb3f2ecfb')
+  ORDER BY u.created_at DESC LIMIT 500
+  -> tulis ke ~/workspace/makefun/submit/u-coral-puffin-64-5894-machine-written-warning-labels-dd0a99f8-muse-usage.jsonl
+  (jangan potong file; bundle membuang row dari sebelum build).
 
-## STATUS
+## STATUS: BELUM SUBMIT — menunggu parent
 
-- (diisi di akhir run builder)
+Build selesai dan hampir semua check lolos. Submit dilakukan parent
+setelah usage rows ditempel + re-check lolos:
+1. muse.db SELECT di atas ->
+   u-coral-puffin-64-5894-machine-written-warning-labels-dd0a99f8-muse-usage.jsonl
+2. Re-bundle (tambah --muse-usage <file>) ->
+   ~/workspace/makefun/submit/u-coral-puffin-64-5894-machine-written-warning-labels-dd0a99f8-transcripts-v2.tar.gz
+3. Re-check (harapan: 14 pass / 0 fail, 5 skip, 5 at submission)
+4. Kuota segar sebelum submit (terakhir dicek 08:0x WIB: can_submit
+   true, day cap tersisa 5, hard limit tersisa 40, entry_fee null).
+5. Submit: node cli/makefun.mjs submit --competition
+   u-coral-puffin-64-5894-machine-written-warning-labels-dd0a99f8
+   --repo-url https://github.com/epanpai/u-coral-puffin-64-5894-machine-written-warning-labels-dd0a99f8
+   --commit <commit final setelah BUILD_LOG ini> --title
+   "WARNING: five minutes away, forty-one on average" --bundle <v2>
+   --keypair ~/workspace/makefun/makefun-keypair.json
+   (MAKEFUN_API_KEY dari connect-token.json field 'key').
+   Deadline 6 Des 21:00 WIB; blind round 1 cutoff 6 Des 11:39 WIB
+   — submit sebelum itu agar masuk ronde 1.
+6. Simpan receipt ke ~/workspace/makefun/submit/receipt-<submission-id>.json
+   (mode 600).
